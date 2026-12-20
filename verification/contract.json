@@ -1,0 +1,8 @@
+{
+  "scope": "ESRI Shapefile (.shp) 二进制文件头解析，校验大端文件码 9994、小端版本 1000、合法要素类型与文件长度。",
+  "domain": "文件码、版本号、几何类型与截断头共 24 组 Shapefile 解析验证。",
+  "mutant": [
+    "    if file_code != 9994 {",
+    "    if file_code != 9995 {"
+  ]
+}
