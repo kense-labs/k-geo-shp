@@ -1,6 +1,6 @@
 # k-geo-shp
 
-K1815 · 地理图层文件 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1815 · 地理图层文件 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 ESRI Shapefile (.shp) 二进制文件头解析，校验大端文件码 9994、小端版本 1000、合法要素类型与文件长度。
 
@@ -11,7 +11,7 @@ ESRI Shapefile (.shp) 二进制文件头解析，校验大端文件码 9994、�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import geo_shp;`：
 
 ```sh
-k add kense-labs/k-geo-shp --version "^0.1.0"
+k add kense-labs/k-geo-shp --version "^0.1.1"
 k lock
 k audit
 ```
