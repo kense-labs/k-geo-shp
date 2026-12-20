@@ -1,4 +1,4 @@
-namespace core;
+namespace geo_shp_core;
 
 import std;
 
