@@ -23,5 +23,23 @@ fn main() {
     let pt = make_hdr(10, 64, 232, 3, 1);
     let rp = geo_shp::read_shapes(pt[..]);
     assert(rp.ok && rp.file_bytes == 128 && rp.shape_type == 1);
+
+    let short_h: const u8[4] = [0, 0, 39, 10];
+    let b1 = geo_shp::read_shapes(short_h[..]);
+    assert(!b1.ok && b1.rc == 1);
+    let bad_len = make_hdr(10, 10, 232, 3, 5);
+    let b5 = geo_shp::read_shapes(bad_len[..]);
+    assert(!b5.ok && b5.rc == 5);
+    let bad_ver = make_hdr(10, 50, 1, 0, 5);
+    let b3 = geo_shp::read_shapes(bad_ver[..]);
+    assert(!b3.ok && b3.rc == 3);
+    let bad_st = make_hdr(10, 50, 232, 3, 99);
+    let b4 = geo_shp::read_shapes(bad_st[..]);
+    assert(!b4.ok && b4.rc == 4);
+    assert(geo_shp::shp_diagnostic(0) == "ok");
+    assert(geo_shp::shp_diagnostic(1) == "truncated_shp_header");
+    assert(geo_shp::shp_diagnostic(3) == "invalid_shp_version");
+    assert(geo_shp::shp_diagnostic(4) == "unsupported_shape_type");
+    assert(geo_shp::shp_diagnostic(5) == "invalid_file_length");
     print("E2E OK");
 }

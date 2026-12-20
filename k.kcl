@@ -1,6 +1,6 @@
 package {
     name = "geo_shp"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1815 K 地理图层文件 (行业与生态 / 地理空间)"
