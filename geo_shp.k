@@ -11,7 +11,7 @@ struct ShpHeader {
     shape_type: i64  = 0,
 }
 
-fn shp_diagnostic(rc: i64) -> const u8[:] {
+inline fn shp_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "truncated_shp_header"; }
     if rc == 2 { return "invalid_shp_file_code"; }
@@ -20,7 +20,7 @@ fn shp_diagnostic(rc: i64) -> const u8[:] {
     return "invalid_file_length";
 }
 
-fn read_shapes(hdr: const u8[:]) -> ShpHeader {
+inline fn read_shapes(hdr: const u8[:]) -> ShpHeader {
     if hdr.len < 36 {
         return ShpHeader { ok: false, rc: 1, .. };
     }
